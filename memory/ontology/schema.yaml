@@ -1,0 +1,53 @@
+types:
+  Paper:
+    required: [title, authors, year]
+    properties: [abstract, url, venue, citations, relevance_score, read_status]
+    read_status_enum: [unread, skimmed, read, deep_read]
+  
+  ResearchTopic:
+    required: [name, status]
+    status_enum: [exploring, active, paused, completed, abandoned]
+    properties: [description, start_date, priority]
+  
+  Idea:
+    required: [title, description, status]
+    status_enum: [raw, researched, critiqued, refined, actionable, abandoned]
+    properties: [novelty, feasibility, risk_level, source_papers]
+  
+  Person:
+    required: [name]
+    properties: [affiliation, expertise, url, notes]
+  
+  Method:
+    required: [name]
+    properties: [type, description, pros, cons, applications]
+  
+  DailyBriefing:
+    required: [date]
+    properties: [papers_found, key_highlights, action_items]
+
+relations:
+  cites:
+    from_types: [Paper]
+    to_types: [Paper]
+  
+  researches:
+    from_types: [ResearchTopic]
+    to_types: [Paper, Method, Idea]
+  
+  authored_by:
+    from_types: [Paper]
+    to_types: [Person]
+  
+  uses_method:
+    from_types: [Paper, Idea]
+    to_types: [Method]
+  
+  inspired_by:
+    from_types: [Idea]
+    to_types: [Paper, Idea]
+  
+  blocks:
+    from_types: [Idea]
+    to_types: [Idea]
+    acyclic: true
